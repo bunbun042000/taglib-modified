@@ -226,10 +226,151 @@ unsigned int ID3v2::Tag::year() const
 
 unsigned int ID3v2::Tag::track() const
 {
+  if(!d->frameListMap["TDRC"].isEmpty())
+    return d->frameListMap["TDRC"].front()->toString();
+  return String::null;
+}
+
+TagLib::uint ID3v2::Tag::track() const
+{
   if(!d->frameListMap["TRCK"].isEmpty())
     return d->frameListMap["TRCK"].front()->toString().toInt();
   return 0;
 }
+
+TagLib::String ID3v2::Tag::stringTrack() const
+{
+  if(!d->frameListMap["TRCK"].isEmpty())
+    return d->frameListMap["TRCK"].front()->toString();
+  return String::null;
+}
+
+TagLib::String ID3v2::Tag::albumArtist() const
+{
+	if(!d->frameListMap["TPE2"].isEmpty()) {
+		return d->frameListMap["TPE2"].front()->toString();
+	} else {
+		// do nothing
+	}
+	return String::null;
+}
+
+
+TagLib::String ID3v2::Tag::copyright() const
+{
+	if(!d->frameListMap["TCOP"].isEmpty()) {
+		return d->frameListMap["TCOP"].front()->toString();
+	}
+	return String::null;
+}
+
+TagLib::String ID3v2::Tag::URI() const
+{
+	if(!d->frameListMap["WXXX"].isEmpty()) {
+		UrlLinkFrame *f = (UrlLinkFrame *)d->frameListMap["WXXX"].front();
+		return f->url();
+	} else {
+		// do nothing
+	}
+	return String::null;
+}
+
+TagLib::String ID3v2::Tag::words() const
+{
+	if (!d->frameListMap["TEXT"].isEmpty()) {
+		return d->frameListMap["TEXT"].front()->toString();
+	} else {
+		// do nothing
+	}
+	return String::null;
+}
+
+TagLib::String ID3v2::Tag::composers() const
+{
+	if (!d->frameListMap["TCOM"].isEmpty()) {
+		return d->frameListMap["TCOM"].front()->toString();
+	} else {
+		// do nothing
+	}
+	return String::null;
+}
+
+TagLib::String ID3v2::Tag::arrangements() const
+{
+	if (!d->frameListMap["TPE4"].isEmpty()) {
+		return d->frameListMap["TPE4"].front()->toString();
+	} else {
+		// do nothing
+	}
+	return String::null;
+}
+
+TagLib::String ID3v2::Tag::origArtist() const
+{
+	if (!d->frameListMap["TOPE"].isEmpty()) {
+		return d->frameListMap["TOPE"].front()->toString();
+	} else {
+		// do nothing
+	}
+	return String::null;
+}
+
+TagLib::String ID3v2::Tag::encEngineer() const
+{
+	if(!d->frameListMap["TENC"].isEmpty()) {
+		return d->frameListMap["TENC"].front()->toString();
+	} else {
+		// do nothing
+	}
+	return String::null;
+}
+
+TagLib::String ID3v2::Tag::publisher() const
+{
+	if (!d->frameListMap["TPUB"].isEmpty()) {
+		return d->frameListMap["TPUB"].front()->toString();
+	} else {
+		// do nothing
+	}
+	return String::null;
+}
+
+TagLib::String ID3v2::Tag::disc() const
+{
+	if (!d->frameListMap["TPOS"].isEmpty()) {
+		return d->frameListMap["TPOS"].front()->toString();
+	} else {
+		// do nothing
+	}
+	return String::null;
+}
+
+TagLib::String ID3v2::Tag::BPM() const
+{
+	if (!d->frameListMap["TBPM"].isEmpty()) {
+		return d->frameListMap["TBPM"].front()->toString();
+	} else {
+		// do nothing
+	}
+	return String::null;
+}
+
+TagLib::ByteVector ID3v2::Tag::albumArt(TagLib::ID3v2::AttachedPictureFrame::Type arttype, TagLib::String &mimetype)
+{
+	if(!d->frameListMap["APIC"].isEmpty()) {
+		ID3v2::AttachedPictureFrame *f = (ID3v2::AttachedPictureFrame *)d->frameListMap["APIC"].front();
+		mimetype = f->mimeType();
+		if(f->type() == arttype) {
+			return f->picture();
+		} else {
+			// do nothing
+		}
+	} else {
+		// do nothing
+	}
+	return ByteVector::null;
+}
+
 
 void ID3v2::Tag::setTitle(const String &s)
 {
