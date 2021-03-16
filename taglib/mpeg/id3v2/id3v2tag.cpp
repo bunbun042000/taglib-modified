@@ -45,6 +45,7 @@
 #include "frames/uniquefileidentifierframe.h"
 #include "frames/unsynchronizedlyricsframe.h"
 #include "frames/unknownframe.h"
+#include "attachedpictureframe.h"
 
 using namespace TagLib;
 using namespace ID3v2;
@@ -224,17 +225,17 @@ unsigned int ID3v2::Tag::year() const
   return 0;
 }
 
+TagLib::String ID3v2::Tag::stringYear() const
+{
+  if (!d->frameListMap["TDRC"].isEmpty())
+    return d->frameListMap["TDRC"].front()->toString();
+  return String();
+}
+
 unsigned int ID3v2::Tag::track() const
 {
   if(!d->frameListMap["TDRC"].isEmpty())
-    return d->frameListMap["TDRC"].front()->toString();
-  return String::null;
-}
-
-TagLib::uint ID3v2::Tag::track() const
-{
-  if(!d->frameListMap["TRCK"].isEmpty())
-    return d->frameListMap["TRCK"].front()->toString().toInt();
+    return d->frameListMap["TDRC"].front()->toString().toInt();
   return 0;
 }
 
@@ -242,7 +243,7 @@ TagLib::String ID3v2::Tag::stringTrack() const
 {
   if(!d->frameListMap["TRCK"].isEmpty())
     return d->frameListMap["TRCK"].front()->toString();
-  return String::null;
+  return String();
 }
 
 TagLib::String ID3v2::Tag::albumArtist() const
@@ -252,7 +253,7 @@ TagLib::String ID3v2::Tag::albumArtist() const
 	} else {
 		// do nothing
 	}
-	return String::null;
+	return String();
 }
 
 
@@ -261,7 +262,7 @@ TagLib::String ID3v2::Tag::copyright() const
 	if(!d->frameListMap["TCOP"].isEmpty()) {
 		return d->frameListMap["TCOP"].front()->toString();
 	}
-	return String::null;
+	return String();
 }
 
 TagLib::String ID3v2::Tag::URI() const
@@ -272,7 +273,7 @@ TagLib::String ID3v2::Tag::URI() const
 	} else {
 		// do nothing
 	}
-	return String::null;
+	return String();
 }
 
 TagLib::String ID3v2::Tag::words() const
@@ -282,7 +283,7 @@ TagLib::String ID3v2::Tag::words() const
 	} else {
 		// do nothing
 	}
-	return String::null;
+	return String();
 }
 
 TagLib::String ID3v2::Tag::composers() const
@@ -292,7 +293,7 @@ TagLib::String ID3v2::Tag::composers() const
 	} else {
 		// do nothing
 	}
-	return String::null;
+	return String();
 }
 
 TagLib::String ID3v2::Tag::arrangements() const
@@ -302,7 +303,7 @@ TagLib::String ID3v2::Tag::arrangements() const
 	} else {
 		// do nothing
 	}
-	return String::null;
+	return String();
 }
 
 TagLib::String ID3v2::Tag::origArtist() const
@@ -312,7 +313,7 @@ TagLib::String ID3v2::Tag::origArtist() const
 	} else {
 		// do nothing
 	}
-	return String::null;
+	return String();
 }
 
 TagLib::String ID3v2::Tag::encEngineer() const
@@ -322,7 +323,7 @@ TagLib::String ID3v2::Tag::encEngineer() const
 	} else {
 		// do nothing
 	}
-	return String::null;
+	return String();
 }
 
 TagLib::String ID3v2::Tag::publisher() const
@@ -332,7 +333,7 @@ TagLib::String ID3v2::Tag::publisher() const
 	} else {
 		// do nothing
 	}
-	return String::null;
+	return String();
 }
 
 TagLib::String ID3v2::Tag::disc() const
@@ -342,7 +343,7 @@ TagLib::String ID3v2::Tag::disc() const
 	} else {
 		// do nothing
 	}
-	return String::null;
+	return String();
 }
 
 TagLib::String ID3v2::Tag::BPM() const
@@ -352,10 +353,10 @@ TagLib::String ID3v2::Tag::BPM() const
 	} else {
 		// do nothing
 	}
-	return String::null;
+	return String();
 }
 
-TagLib::ByteVector ID3v2::Tag::albumArt(TagLib::ID3v2::AttachedPictureFrame::Type arttype, TagLib::String &mimetype)
+TagLib::ByteVector ID3v2::Tag::albumArt(ID3v2::AttachedPictureFrame::Type arttype, TagLib::String &mimetype)
 {
 	if(!d->frameListMap["APIC"].isEmpty()) {
 		ID3v2::AttachedPictureFrame *f = (ID3v2::AttachedPictureFrame *)d->frameListMap["APIC"].front();
@@ -368,7 +369,7 @@ TagLib::ByteVector ID3v2::Tag::albumArt(TagLib::ID3v2::AttachedPictureFrame::Typ
 	} else {
 		// do nothing
 	}
-	return ByteVector::null;
+	return ByteVector();
 }
 
 
@@ -447,6 +448,15 @@ void ID3v2::Tag::setYear(unsigned int i)
   setTextFrame("TDRC", String::number(i));
 }
 
+void ID3v2::Tag::setStringYear(const String& s)
+{
+  if (s.isEmpty()) {
+    removeFrames("TDRC");
+    return;
+  }
+  setTextFrame("TDRC", s);
+}
+
 void ID3v2::Tag::setTrack(unsigned int i)
 {
   if(i == 0) {
@@ -455,6 +465,195 @@ void ID3v2::Tag::setTrack(unsigned int i)
   }
   setTextFrame("TRCK", String::number(i));
 }
+
+void ID3v2::Tag::setStringTrack(const String& s)
+{
+  if (s.isEmpty()) {
+    removeFrames("TRCK");
+    return;
+  }
+  else {
+    // do nothing
+  }
+  setTextFrame("TRCK", s);
+  return;
+}
+
+void ID3v2::Tag::setAlbumArtist(const String& s)
+{
+  if (s.isEmpty()) {
+    removeFrames("TPE2");
+    return;
+  }
+  else {
+    // do nothing
+  }
+  setTextFrame("TPE2", s);
+  return;
+}
+
+void ID3v2::Tag::setCopyright(const String& s)
+{
+  if (s.isEmpty()) {
+    removeFrames("TCOP");
+    return;
+  }
+  else {
+    // do nothing
+  }
+  setTextFrame("TCOP", s);
+  return;
+}
+
+void ID3v2::Tag::setURI(const String& s)
+{
+  if (s.isEmpty()) {
+    removeFrames("WXXX");
+    return;
+  }
+  else {
+    if (!d->frameListMap["WXXX"].isEmpty()) {
+      String temp = String(" ") + s;
+    }
+    else {
+      const String::Type encoding = d->factory->defaultTextEncoding();
+      UserUrlLinkFrame* f = new UserUrlLinkFrame(encoding);
+      f->setTextEncoding(encoding);
+      addFrame(f);
+      String temp = String(" ") + s;
+      f->setText(temp);
+    }
+  }
+  return;
+}
+void ID3v2::Tag::setWords(const String& s)
+{
+  if (s.isEmpty()) {
+    removeFrames("TEXT");
+    return;
+  }
+  else {
+    // do nothing
+  }
+  setTextFrame("TEXT", s);
+  return;
+}
+
+void ID3v2::Tag::setComposers(const String& s)
+{
+  if (s.isEmpty()) {
+    removeFrames("TCOM");
+    return;
+  }
+  else {
+    // do nothing
+  }
+  setTextFrame("TCOM", s);
+  return;
+}
+
+void ID3v2::Tag::setArrangements(const String& s)
+{
+  if (s.isEmpty()) {
+    removeFrames("TPE4");
+    return;
+  }
+  else {
+    // do nothing
+  }
+  setTextFrame("TPE4", s);
+  return;
+}
+
+void ID3v2::Tag::setOrigArtist(const String& s)
+{
+  if (s.isEmpty()) {
+    removeFrames("TOPE");
+    return;
+  }
+  else {
+    // do nothing
+  }
+  setTextFrame("TOPE", s);
+  return;
+}
+
+void ID3v2::Tag::setEncEngineer(const String& s)
+{
+  if (s.isEmpty()) {
+    removeFrames("TENC");
+    return;
+  }
+  else {
+    // do nothing
+  }
+  setTextFrame("TENC", s);
+  return;
+}
+
+void ID3v2::Tag::setPublisher(const String& s)
+{
+  if (s.isEmpty()) {
+    removeFrames("TPUB");
+    return;
+  }
+  else {
+    // do nothing
+  }
+  setTextFrame("TPUB", s);
+  return;
+}
+
+void ID3v2::Tag::setDisc(const String& s)
+{
+  if (s.isEmpty()) {
+    removeFrames("TPOS");
+    return;
+  }
+  else {
+    // do nothing
+  }
+  setTextFrame("TPOS", s);
+  return;
+}
+
+void ID3v2::Tag::setBPM(const String& s)
+{
+  if (s.isEmpty()) {
+    removeFrames("TBPM");
+    return;
+  }
+  else {
+    // do nothing
+  }
+  setTextFrame("TBPM", s);
+  return;
+}
+
+
+void ID3v2::Tag::setAlbumArt(const ByteVector& v, ID3v2::AttachedPictureFrame::Type arttype, String& mimetype)
+{
+  if (v.isEmpty()) {
+    removeFrames("APIC");
+    return;
+  }
+  else {
+    if (!d->frameListMap["APIC"].isEmpty()) {
+      removeFrames("APIC");
+    }
+    else {
+      // do nothing
+    }
+    AttachedPictureFrame* f = new AttachedPictureFrame("APIC");
+    f->setMimeType(mimetype);
+    f->setType(arttype);
+    f->setPicture(v);
+    addFrame(f);
+  }
+  return;
+}
+
+
 
 bool ID3v2::Tag::isEmpty() const
 {
