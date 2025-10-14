@@ -26,7 +26,7 @@
 #ifndef TAGLIB_TZLIB_H
 #define TAGLIB_TZLIB_H
 
-#include <tbytevector.h>
+#include "tbytevector.h"
 
 // THIS FILE IS NOT A PART OF THE TAGLIB API
 
@@ -46,8 +46,8 @@ namespace TagLib {
       */
      ByteVector decompress(const ByteVector &data);
 
-  }
-}
+  }  // namespace zlib
+}  // namespace TagLib
 
 #endif
 

@@ -24,7 +24,7 @@
  ***************************************************************************/
 
 #ifdef HAVE_CONFIG_H
-#include <config.h>
+#include "config.h"
 #endif
 
 #ifdef _WIN32
@@ -35,9 +35,9 @@
 #include <sys/fcntl.h>
 #include <sys/stat.h>
 #endif
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <string>
 #include <fstream>
 
@@ -54,12 +54,14 @@ inline string copyFile(const string &filename, const string &ext)
 {
   char testFileName[1024];
 
-#ifdef _WIN32
+#ifdef TESTS_TMPDIR
+  snprintf(testFileName, sizeof(testFileName), "%s/taglib-test%s", TESTS_TMPDIR, ext.c_str());
+#elif defined _WIN32
   char tempDir[MAX_PATH + 1];
   GetTempPathA(sizeof(tempDir), tempDir);
   wsprintfA(testFileName, "%s\\taglib-test%s", tempDir, ext.c_str());
 #else
-  snprintf(testFileName, sizeof(testFileName), "/%s/taglib-test%s", P_tmpdir, ext.c_str());
+  snprintf(testFileName, sizeof(testFileName), "%s/taglib-test%s", P_tmpdir, ext.c_str());
 #endif
 
   string sourceFileName = testFilePath(filename) + ext;
@@ -120,7 +122,7 @@ namespace TagLib {
 
     return String(text);
   }
-}
+} // namespace TagLib
 
 #endif
 
@@ -138,6 +140,9 @@ public:
     if(m_deleteFile)
       deleteFile(m_filename);
   }
+
+  ScopedFileCopy(const ScopedFileCopy &) = delete;
+  ScopedFileCopy &operator=(const ScopedFileCopy &) = delete;
 
   string fileName() const
   {
