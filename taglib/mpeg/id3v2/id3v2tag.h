@@ -210,6 +210,22 @@ namespace TagLib {
       virtual void setBPM(const String& s);
       virtual void setAlbumArt(const ByteVector& v, ID3v2::AttachedPictureFrame::Type arttype, String& mimetype);
 
+	  virtual void setAlbumArtist(const String &s);
+	  virtual void setStringYear(const String &s);
+	  virtual void setStringTrack(const String &s);
+	  virtual void setCopyright(const String &s);
+	  virtual void setURI(const String &s);
+	  virtual void setWords(const String &s);
+	  virtual void setComposers(const String &s);
+	  virtual void setArrangements(const String &s);
+	  virtual void setOrigArtist(const String &s);
+	  virtual void setEncEngineer(const String &s);
+	  virtual void setPublisher(const String &s);
+	  virtual void setDisc(const String &s);
+	  virtual void setBPM(const String &s);
+	  virtual void setAlbumArt(const ByteVector &v, ID3v2::AttachedPictureFrame::Type arttype, String &mimetype);
+
+
       bool isEmpty() const override;
 
       /*!

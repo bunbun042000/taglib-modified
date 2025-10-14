@@ -23,12 +23,11 @@
  *   http://www.mozilla.org/MPL/                                           *
  ***************************************************************************/
 
-#include "mp4properties.h"
-
-#include "tdebug.h"
-#include "tstring.h"
+#include <tdebug.h>
+#include <tstring.h>
 #include "mp4file.h"
 #include "mp4atom.h"
+#include "mp4properties.h"
 
 using namespace TagLib;
 
@@ -38,15 +37,15 @@ namespace
   long long calculateMdatLength(const MP4::AtomList &list)
   {
     long long totalLength = 0;
-    for(const auto &atom : list) {
-      offset_t length = atom->length();
+    for(MP4::AtomList::ConstIterator it = list.begin(); it != list.end(); ++it) {
+      long length = (*it)->length;
       if(length == 0)
         return 0; // for safety, see checkValid() in mp4file.cpp
 
-      if(atom->name() == "mdat")
+      if((*it)->name == "mdat")
         totalLength += length;
 
-      totalLength += calculateMdatLength(atom->children());
+      totalLength += calculateMdatLength((*it)->children);
     }
 
     return totalLength;
