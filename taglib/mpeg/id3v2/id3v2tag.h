@@ -210,7 +210,37 @@ namespace TagLib {
       virtual void setBPM(const String& s);
       virtual void setAlbumArt(const ByteVector& v, ID3v2::AttachedPictureFrame::Type arttype, String& mimetype);
 
-      bool isEmpty() const override;
+      virtual bool isEmpty() const override;
+
+      virtual String albumArtist() const;
+      virtual String stringYear() const;
+      virtual String stringTrack() const;
+      virtual String copyright() const;
+      virtual String URI() const;
+      virtual String words() const;
+      virtual String composers() const;
+      virtual String arrangements() const;
+      virtual String origArtist() const;
+      virtual String encEngineer() const;
+      virtual String publisher() const;
+      virtual String disc() const;
+      virtual String BPM() const;
+      virtual ByteVector albumArt(ID3v2::AttachedPictureFrame::Type arttype, String &mimetype);
+
+      virtual void setAlbumArtist(const String &s);
+      virtual void setStringYear(const String &s);
+      virtual void setStringTrack(const String &s);
+      virtual void setCopyright(const String &s);
+      virtual void setURI(const String &s);
+      virtual void setWords(const String &s);
+      virtual void setComposers(const String &s);
+      virtual void setArrangements(const String &s);
+      virtual void setOrigArtist(const String &s);
+      virtual void setEncEngineer(const String &s);
+      virtual void setPublisher(const String &s);
+      virtual void setDisc(const String &s);
+      virtual void setBPM(const String &s);
+      virtual void setAlbumArt(const ByteVector &v, ID3v2::AttachedPictureFrame::Type arttype, String &mimetype);
 
       /*!
        * Returns a pointer to the tag's header.
